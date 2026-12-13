@@ -1,1 +1,3 @@
+/api/*  https://gym-backend-aukv.onrender.com/api/:splat  200  X-Forwarded-Host: gym-backend-aukv.onrender.com
+
 /*    /index.html   200
