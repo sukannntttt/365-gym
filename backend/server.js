@@ -29,21 +29,18 @@ if (process.env.NODE_ENV === 'production' && corsOrigins.length === 0) {
   throw new Error('CORS_ORIGINS must be set in production. Set it to a comma-separated list of allowed origins (e.g., "https://example.com,https://www.example.com")');
 }
 
-const allowedOrigins = corsOrigins.length > 0
+// Normalize origins: strip trailing slashes so "https://x.com/" matches "https://x.com"
+const normalizeOrigin = (o) => o.trim().replace(/\/+$/, '');
+
+const allowedOrigins = (corsOrigins.length > 0
   ? corsOrigins
-  : ['http://localhost:5500', 'http://127.0.0.1:5500']; // dev fallback only
+  : ['http://localhost:5500', 'http://127.0.0.1:5500'] // dev fallback only
+).map(normalizeOrigin);
 
 app.use(cors({
   origin: (origin, cb) => {
-    console.log('>>> [CORS DEBUG] Origin received:', JSON.stringify(origin));
-    console.log('>>> [CORS DEBUG] Allowed origins:', JSON.stringify(allowedOrigins));
-    console.log('>>> [CORS DEBUG] Origin type:', typeof origin);
-    console.log('>>> [CORS DEBUG] Origin length:', origin ? origin.length : 'null');
-    console.log('>>> [CORS DEBUG] Allowed origins:', allowedOrigins.map(o => ({ val: o, len: o.length })));
     if (!origin) return cb(null, true); // allow non-browser (curl, mobile)
-    const match = allowedOrigins.includes(origin);
-    console.log('>>> [CORS DEBUG] Match:', match);
-    if (match) return cb(null, true);
+    if (allowedOrigins.includes(normalizeOrigin(origin))) return cb(null, true);
     return cb(new Error('Not allowed by CORS'), false);
   },
   credentials: true,
