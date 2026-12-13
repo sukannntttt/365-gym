@@ -8,3 +8,5 @@ backend/.env
 .gemini/
 .ipynb_checkpoints/
 seed_error.txt
+logs/
+backend/logs/

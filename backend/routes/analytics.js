@@ -1,9 +1,13 @@
 const express = require('express');
 const router = express.Router();
 const { auth } = require('../middleware/auth');
+const { requireActiveMembership } = require('../middleware/membership');
 const WorkoutLog = require('../models/WorkoutLog');
 const Diet = require('../models/Diet');
 const Progress = require('../models/Progress');
+
+// Paid membership required for analytics
+router.use(requireActiveMembership);
 
 // @route   GET api/analytics/stats
 // @desc    Get user workout and diet stats

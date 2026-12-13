@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       const data = await res.json();
       if (res.ok) {
-        msg.textContent = '✅ Profile visually updated!';
+        msg.textContent = 'Profile updated';
         msg.style.color = '#1dd1a1';
       } else {
         msg.textContent = data.message || 'Failed to update profile.';
@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       const data = await res.json();
       if (res.ok) {
-        msg.textContent = '📩 Check your CURRENT email inbox for the authorization link!';
+        msg.textContent = 'Check your current email inbox for the authorization link.';
         msg.style.color = '#1dd1a1';
         document.getElementById('email-form').reset();
       } else {

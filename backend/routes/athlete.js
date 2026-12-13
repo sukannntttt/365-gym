@@ -1,9 +1,13 @@
 const express = require('express');
 const router = express.Router();
 const { auth } = require('../middleware/auth');
+const { requireActiveMembership } = require('../middleware/membership');
 const AthleteProfile = require('../models/AthleteProfile');
 const AthleteProgress = require('../models/AthleteProgress');
 const { body, param, validationResult } = require('express-validator');
+
+// Paid membership required for all athlete routes
+router.use(requireActiveMembership);
 
 function handleValidationErrors(req, res, next) {
   const errors = validationResult(req);

@@ -35,7 +35,9 @@ router.post('/register', [
     }
     const salt = await bcrypt.genSalt(12);
     const hashed = await bcrypt.hash(password, salt);
-    const role = email.toLowerCase() === 'sukantrai826@gmail.com' ? 'admin' : 'member';
+    // Role now determined by admin invitation workflow
+    // Default to member, admin role only assigned via invitation
+    const role = 'member';
     user = new User({
       name, email, password: hashed, age, height, weight, goal,
       dietPreference: dietPreference || 'veg', role, authProvider: 'local',
@@ -102,7 +104,9 @@ router.post('/google', [
         await user.save();
       }
     } else {
-      const role = email.toLowerCase() === 'sukantrai826@gmail.com' ? 'admin' : 'member';
+      // Role now determined by admin invitation workflow
+      // Default to member, admin role only assigned via invitation
+      const role = 'member';
       user = new User({
         name, email, googleId, avatar: picture, authProvider: 'google',
         role, dietPreference: 'veg',
@@ -147,7 +151,7 @@ router.post('/forgotpassword', [
     user.resetPasswordExpire = Date.now() + 15 * 60 * 1000;
     await user.save();
 
-    const resetUrl = `https://365-fitness-gym.netlify.app/reset-password.html?token=${rawToken}`;
+    const resetUrl = `${process.env.FRONTEND_URL || 'https://365-fitness-gym.netlify.app'}/reset-password.html?token=${rawToken}`;
     const message = `You requested a password reset for 365 FITNESS GYM.\n\nClick this link to set a new password:\n${resetUrl}\n\nIf you did not request this, please ignore this email.`;
 
     await resend.emails.send({
@@ -237,7 +241,7 @@ router.post('/email/request', auth, [
     user.pendingEmail = newEmail.toLowerCase();
     await user.save();
 
-    const verifyUrl = `https://365-fitness-gym.netlify.app/verify-email.html?token=${rawToken}`;
+    const verifyUrl = `${process.env.FRONTEND_URL || 'https://365-fitness-gym.netlify.app'}/verify-email.html?token=${rawToken}`;
     const message = `You requested to change your 365 FITNESS GYM email to ${user.pendingEmail}.\n\nClick this link to authorize the change:\n${verifyUrl}\n\nIf you did not request this, please secure your account.`;
 
     await resend.emails.send({

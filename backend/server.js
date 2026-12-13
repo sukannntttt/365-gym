@@ -55,7 +55,7 @@ app.use(helmet.contentSecurityPolicy({
     fontSrc: ["'self'", 'https://fonts.gstatic.com'],
     imgSrc: ["'self'", 'data:', 'https:'],
     scriptSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net'],
-    connectSrc: ["'self'", process.env.BACKEND_URL || 'https://gym-backend-aukv.onrender.com'],
+    connectSrc: ["'self'"],
   },
 }));
 app.use(helmet.referrerPolicy({ policy: 'strict-origin-when-cross-origin' }));
@@ -68,7 +68,7 @@ const csrfProtection = csrf({
   cookie: {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
-    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+    sameSite: 'lax',
     maxAge: 24 * 60 * 60 * 1000,
   },
 });

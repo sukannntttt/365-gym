@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Verifying Email Update — 365 FITNESS GYM</title>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <title>Verifying Email Update — KINETIC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/auth.css" />
 </head>
 <body>
 
   <div class="auth-wrapper">
     <div class="brand">
-      <div class="brand-icon">🔄</div>
+      <div class="brand-icon"><svg class="" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg></div>
       <h1 class="brand-name">Email Update</h1>
       <p class="brand-tagline">Verifying your authorization link...</p>
     </div>
 
     <div class="auth-form" style="text-align: center;">
-      <div id="status-msg" style="font-size: 1.2rem; margin-bottom: 20px; color: var(--primary);">
-        ⏳ Processing your request...
+      <div id="status-msg" style="font-size: 1.1rem; margin-bottom: 20px; color: var(--text-secondary);">
+        Processing your request…
       </div>
       <a href="index.html" class="btn-primary" style="display:inline-block; text-decoration:none;" id="home-btn">
         Return to Login
@@ -34,8 +34,8 @@
       const statusEl = document.getElementById('status-msg');
 
       if (!token) {
-        statusEl.textContent = '❌ Invalid or missing verification link.';
-        statusEl.style.color = '#ff6b6b';
+        statusEl.textContent = 'Invalid or missing verification link.';
+        statusEl.style.color = 'var(--error)';
         return;
       }
 
@@ -47,16 +47,16 @@
         const data = await res.json();
         
         if (res.ok) {
-          statusEl.textContent = '✅ Email successfully changed! Please log in again.';
-          statusEl.style.color = '#1dd1a1';
+          statusEl.textContent = 'Email changed. Please log in again.';
+          statusEl.style.color = 'var(--success)';
           localStorage.removeItem('token'); // Force them to login with new email
         } else {
-          statusEl.textContent = '❌ ' + (data.message || 'Failed to verify email.');
-          statusEl.style.color = '#ff6b6b';
+          statusEl.textContent = data.message || 'Failed to verify email.';
+          statusEl.style.color = 'var(--error)';
         }
       } catch (err) {
-        statusEl.textContent = '❌ Network error.';
-        statusEl.style.color = '#ff6b6b';
+        statusEl.textContent = 'Network error.';
+        statusEl.style.color = 'var(--error)';
       }
     });
   </script>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>365 FITNESS GYM — Dashboard</title>
+  <title>KINETIC — Dashboard</title>
   <meta name="description" content="Your personal gym dashboard — track workouts, diet, BMI and progress." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -14,86 +14,102 @@
   <!-- Sidebar -->
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-brand">
-      <span class="brand-icon">⚡</span>
-      <span class="brand-name">365 FITNESS GYM</span>
+      <svg class="brand-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4m0-4v4"></path></svg>
+      <span class="brand-name">KINETIC</span>
     </div>
     <nav class="sidebar-nav">
       <a href="dashboard.html" class="nav-item active" id="nav-dashboard">
-        <span class="nav-icon">🏠</span><span>Dashboard</span>
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="12" cy="12" r="5"></circle></svg>
+        <span>Dashboard</span>
       </a>
       <a href="workout.html" class="nav-item" id="nav-workout">
-        <span class="nav-icon">🏋️</span><span>Workouts</span>
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M12 2l4 4"></path></svg>
+        <span>Workouts</span>
       </a>
       <a href="athlete.html" class="nav-item" id="nav-athlete">
-        <span class="nav-icon">⚡</span><span>Athlete Training</span>
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26A5 5 0 0112 16a5 5 0 01-3.09-5.74l-1.54-3.09A1 1 0 009 2Z"></path><path d="M12 16v4a2 2 0 002 2h1"></path></svg>
+        <span>Athlete</span>
       </a>
       <a href="diet.html" class="nav-item" id="nav-diet">
-        <span class="nav-icon">🥗</span><span>Diet Plan</span>
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v10a2 2 0 002 2h12a2 2 0 002-2V14"></path><rect x="2" y="4" width="20" height="5" rx="1"></rect></svg>
+        <span>Diet</span>
       </a>
       <a href="log.html" class="nav-item" id="nav-log">
-        <span class="nav-icon">📋</span><span>Workout Log</span>
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+        <span>Logs</span>
       </a>
       <a href="progress.html" class="nav-item" id="nav-progress">
-        <span class="nav-icon">📈</span><span>Progress</span>
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18c0 1.1.9 2 2 2h16c1.1 0 2-1 2-2V3H3z"></path><polyline points="3 9 12 15 21 9"></polyline></svg>
+        <span>Progress</span>
       </a>
       <a href="bmi.html" class="nav-item" id="nav-bmi">
-        <span class="nav-icon">⚖️</span><span>BMI Calculator</span>
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        <span>BMI</span>
       </a>
-          <a href="settings.html" class="nav-item" id="nav-settings">
-        <span class="nav-icon">⚙️</span><span>Settings</span>
+      <a href="my-qr.html" class="nav-item" id="nav-qr">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><path d="M7 7h10v10H7z"></path></svg>
+        <span>QR</span>
+      </a>
+      <a href="attendance-history.html" class="nav-item" id="nav-attendance">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H9c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2z"></path><polygon points="7 10 10 13 14 9"></polygon></svg>
+        <span>Attendance</span>
+      </a>
+      <a href="settings.html" class="nav-item" id="nav-settings">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0-3.05 1.36 1.18 1.18 0 0 1-1.5 1.37c-.57.15-1.13-.33-1-1C14.82 15.5 13.47 14 12 14a1.18 1.18 0 0 1-1-.77 1.65 1.65 0 0 0-3.05-1.36A2 2 0 0 0 6 15v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V15a2 2 0 0 0-2-2z"></path></svg>
+        <span>Settings</span>
       </a>
     </nav>
     <button class="logout-btn" onclick="logout()">
-      <span>🚪</span> Logout
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6M15 12H3"></path></svg>
+      Logout
     </button>
   </aside>
 
   <!-- Mobile Top Bar -->
   <header class="mobile-header">
-    <button class="hamburger" onclick="toggleSidebar()" id="hamburger-btn">☰</button>
-    <span class="brand-name">⚡ 365 FITNESS GYM</span>
+    <button class="hamburger" onclick="toggleSidebar()" id="hamburger-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x2="3" y2="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+    <span class="brand-name">KINETIC</span>
   </header>
 
   <!-- Main Content -->
   <main class="main-content">
     <div id="fee-reminder-container"></div>
-    
+
     <div class="page-header">
       <div>
-        <div style="display: flex; align-items: center; gap: 12px;">
-          <h1 id="greeting">Good morning!</h1>
-          <span id="membership-badge" style="font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 50px; text-transform: uppercase; background: var(--surface2); color: var(--accent); border: 1px solid var(--accent); box-shadow: 0 0 15px var(--accent-glow);">FREE</span>
-        </div>
-        <p class="page-sub" id="user-goal-label">Loading your profile…</p>
+        <h1 id="greeting" class="greeting">Hey there!</h1>
+        <span id="membership-badge" class="membership-badge">FREE</span>
       </div>
-      <div class="date-pill">📅 <span id="today-date"></span></div>
+      <div class="date-pill"><span id="today-date"></span></div>
     </div>
 
     <!-- Stats Row -->
     <div class="stats-grid">
       <div class="stat-card" id="stat-volume">
-        <div class="stat-icon">🏋️‍♂️</div>
+        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="10" x2="18" y2="10"></line><path d="M6 10v6a2 2 0 002 2h8a2 2 0 002-2v-6"></path></svg>
         <div class="stat-info">
           <div class="stat-value" id="weekly-volume">—</div>
-          <div class="stat-label">Weekly Volume (kg)</div>
+          <div class="stat-label">Weekly Volume</div>
         </div>
       </div>
       <div class="stat-card" id="stat-calories">
-        <div class="stat-icon">🔥</div>
+        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 10v4l2 2"></path></svg>
         <div class="stat-info">
           <div class="stat-value" id="avg-calories">—</div>
-          <div class="stat-label">Avg Calories/Day</div>
+          <div class="stat-label">Calories/Day</div>
         </div>
       </div>
       <div class="stat-card" id="stat-weight">
-        <div class="stat-icon">📊</div>
+        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26A5 5 0 0112 16a5 5 0 01-3.09-5.74l-1.54-3.09A1 1 0 009 2Z"></path></svg>
         <div class="stat-info">
           <div class="stat-value" id="cur-weight">—</div>
-          <div class="stat-label">Current Weight (kg)</div>
+          <div class="stat-label">Current Weight</div>
         </div>
       </div>
       <div class="stat-card" id="stat-logs">
-        <div class="stat-icon">✅</div>
+        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
         <div class="stat-info">
           <div class="stat-value" id="log-count">—</div>
           <div class="stat-label">Workouts (7d)</div>
@@ -103,43 +119,41 @@
 
     <!-- Two-col cards -->
     <div class="dashboard-grid">
-      <!-- Quick Workout Log -->
+      <!-- Quick Log -->
       <div class="card">
         <div class="card-header">
-          <h2>⚡ Quick Log</h2>
-          <a href="log.html" class="card-link">See all →</a>
+          <h2>Quick Log</h2>
+          <a href="log.html" class="card-link">View all</a>
         </div>
         <form id="quick-log-form" onsubmit="handleQuickLog(event)">
+          <div class="form-group">
+            <label>Exercise</label>
+            <input type="text" id="ql-exercise" placeholder="e.g. Bench Press" required />
+          </div>
           <div class="form-row">
-            <div class="form-group">
-              <label>Exercise</label>
-              <input type="text" id="ql-exercise" placeholder="e.g. Bench Press" required />
-            </div>
             <div class="form-group">
               <label>Sets</label>
               <input type="number" id="ql-sets" placeholder="3" min="1" required />
             </div>
-          </div>
-          <div class="form-row">
             <div class="form-group">
               <label>Reps</label>
               <input type="number" id="ql-reps" placeholder="10" min="1" required />
             </div>
-            <div class="form-group">
-              <label>Weight (kg)</label>
-              <input type="number" id="ql-weight" placeholder="60" step="0.5" />
-            </div>
+          </div>
+          <div class="form-group">
+            <label>Weight (kg)</label>
+            <input type="number" id="ql-weight" placeholder="60" step="0.5" />
           </div>
           <button type="submit" class="btn-primary btn-sm">Log Exercise</button>
           <div id="ql-msg" class="success-msg"></div>
         </form>
       </div>
 
-      <!-- Today's Diet Summary -->
+      <!-- Diet Summary -->
       <div class="card">
         <div class="card-header">
-          <h2>🥗 Diet Plan</h2>
-          <a href="diet.html" class="card-link">Full plan →</a>
+          <h2>Diet Plan</h2>
+          <a href="diet.html" class="card-link">View all</a>
         </div>
         <div id="diet-summary">
           <div class="loading-dots"><span></span><span></span><span></span></div>
@@ -151,17 +165,17 @@
     <div class="dashboard-grid">
       <div class="card">
         <div class="card-header">
-          <h2>📈 Weight Progress</h2>
-          <a href="progress.html" class="card-link">Log weight →</a>
+          <h2>Weight Progress</h2>
+          <a href="progress.html" class="card-link">Log entry</a>
         </div>
         <canvas id="progress-chart" height="200"></canvas>
-        <p class="chart-empty hidden" id="chart-empty">No progress entries yet. Start logging your weight!</p>
+        <p class="chart-empty hidden" id="chart-empty">No entries yet. Start logging your weight!</p>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <h2>📋 Recent Workouts</h2>
-          <a href="log.html" class="card-link">View all →</a>
+          <h2>Recent Workouts</h2>
+          <a href="log.html" class="card-link">View all</a>
         </div>
         <div id="recent-logs">
           <div class="loading-dots"><span></span><span></span><span></span></div>
@@ -174,5 +188,77 @@
   <script src="src/auth.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="js/dashboard.js"></script>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-overlay" id="confirm-modal">
+    <div class="modal">
+      <h3 id="confirm-title">Confirm</h3>
+      <p id="confirm-message">Are you sure?</p>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="confirm-cancel">Cancel</button>
+        <button class="btn-primary" id="confirm-confirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Custom confirm dialog
+    async function showConfirm(title, message) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      modal.classList.add('show');
+
+      return new Promise((resolve) => {
+        document.getElementById('confirm-confirm').onclick = () => {
+          modal.classList.remove('show');
+          resolve(true);
+        };
+        document.getElementById('confirm-cancel').onclick = () => {
+          modal.classList.remove('show');
+          resolve(false);
+        };
+        modal.onclick = (e) => {
+          if (e.target === modal) {
+            modal.classList.remove('show');
+            resolve(false);
+          }
+        };
+      });
+    }
+
+    // Custom prompt dialog
+    async function showPrompt(title, message, placeholder = '') {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').innerHTML = `${message}<br><input type="text" id="prompt-input" class="modal-input" placeholder="${placeholder}" style="margin-top:0.75rem;width:100%;padding:0.6rem;border:1px solid var(--border);border-radius:var(--radius-xs);background:var(--surface2);color:var(--text);font-family:inherit;">`;
+
+      modal.classList.add('show');
+
+      return new Promise((resolve) => {
+        document.getElementById('confirm-confirm').onclick = () => {
+          const value = document.getElementById('prompt-input').value;
+          modal.classList.remove('show');
+          resolve(value);
+        };
+        document.getElementById('confirm-cancel').onclick = () => {
+          modal.classList.remove('show');
+          resolve(null);
+        };
+        modal.onclick = (e) => {
+          if (e.target === modal) {
+            modal.classList.remove('show');
+            resolve(null);
+          }
+        };
+      });
+    }
+
+    window.showConfirm = showConfirm;
+    window.showPrompt = showPrompt;
+  </script>
 </body>
 </html>

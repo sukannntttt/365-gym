@@ -103,8 +103,8 @@ function showResult(bmi, category, weight, height) {
 
   // Highlight matching category card
   document.querySelectorAll('.bmi-cat').forEach(el => {
-    el.style.opacity = '0.4';
-    el.style.transform = 'scale(0.97)';
+    el.style.opacity = '0.45';
+    el.style.transform = '';
   });
   const catMap = {
     'Underweight': 'underweight',
@@ -115,8 +115,7 @@ function showResult(bmi, category, weight, height) {
   const activeEl = document.querySelector(`.bmi-cat.${catMap[category]}`);
   if (activeEl) {
     activeEl.style.opacity = '1';
-    activeEl.style.transform = 'scale(1)';
-    activeEl.style.boxShadow = '0 0 20px rgba(108,99,255,0.2)';
+    activeEl.style.transform = '';
   }
 }
 

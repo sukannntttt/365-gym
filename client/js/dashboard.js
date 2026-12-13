@@ -18,7 +18,7 @@ let chartInstance = null;
   if (!currentUser) return;
 
   const greeting = document.getElementById('greeting');
-  greeting.textContent = getGreeting(currentUser.name);
+  greeting.textContent = currentUser.name?.split(' ')[0] || 'Member';
 
   document.getElementById('user-goal-label').textContent =
     `Goal: ${currentUser.goal || 'Not set'} · ${currentUser.height || '—'}cm · ${currentUser.weight || '—'}kg`;
@@ -26,8 +26,6 @@ let chartInstance = null;
   // Membership Badge
   const badge = document.getElementById('membership-badge');
   badge.textContent = currentUser.membershipTier || 'FREE';
-  if (currentUser.membershipTier === 'Pro') badge.style.color = '#3b82f6', badge.style.borderColor = '#3b82f6';
-  if (currentUser.membershipTier === 'Elite') badge.style.color = '#f59e0b', badge.style.borderColor = '#f59e0b';
 
   document.getElementById('cur-weight').textContent = currentUser.weight || '—';
 
@@ -37,20 +35,14 @@ let chartInstance = null;
     const container = document.getElementById('fee-reminder-container');
     
     if (due < new Date()) {
-      container.innerHTML = `<div style="background: rgba(255,107,107,0.1); border: 1px solid #ff6b6b; color: #ff6b6b; padding: 15px; border-radius: 8px; margin-bottom: 20px; font-weight: bold; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
-        <div style="display: flex; align-items: center; gap: 10px;">
-          <span style="font-size: 1.5rem;">⚠️</span>
-          <span>Your gym membership fee was due on ${due.toLocaleDateString()}. Please pay your fees to avoid suspension.</span>
-        </div>
-        <button class="btn-primary" onclick="createPayment()" style="background: #1dd1a1; border: none; padding: 8px 15px; cursor: pointer; color: #000; font-weight: bold; border-radius: 6px;">Pay Online (₹1200)</button>
+      container.innerHTML = `<div style="background: rgba(255,91,109,0.08); border: 1px solid rgba(255,91,109,0.3); color: var(--error); padding: 16px; border-radius: 10px; margin-bottom: 20px; font-weight: 500; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+        <span>Your membership fee was due on ${due.toLocaleDateString()}. Pay to avoid suspension.</span>
+        <button class="btn-primary" onclick="createPayment()" style="padding: 8px 16px; font-size: 0.85rem;">Pay now (₹1200)</button>
       </div>`;
     } else if (due.getTime() - new Date().getTime() < 5 * 24 * 60 * 60 * 1000) {
-      container.innerHTML = `<div style="background: rgba(254,202,87,0.1); border: 1px solid #feca57; color: #feca57; padding: 15px; border-radius: 8px; margin-bottom: 20px; font-weight: bold; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
-        <div style="display: flex; align-items: center; gap: 10px;">
-          <span style="font-size: 1.5rem;">🔔</span>
-          <span>Reminder: Your gym membership fee is due soon (${due.toLocaleDateString()}).</span>
-        </div>
-        <button class="btn-primary" onclick="createPayment()" style="background: #1dd1a1; border: none; padding: 8px 15px; cursor: pointer; color: #000; font-weight: bold; border-radius: 6px;">Pay Online (₹1200)</button>
+      container.innerHTML = `<div style="background: rgba(255,179,71,0.08); border: 1px solid rgba(255,179,71,0.3); color: var(--warn); padding: 16px; border-radius: 10px; margin-bottom: 20px; font-weight: 500; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+        <span>Reminder: your membership fee is due soon (${due.toLocaleDateString()}).</span>
+        <button class="btn-primary" onclick="createPayment()" style="padding: 8px 16px; font-size: 0.85rem;">Pay now (₹1200)</button>
       </div>`;
     }
   }
@@ -58,8 +50,10 @@ let chartInstance = null;
   // Handle successful return from payment
   const urlParams = new URLSearchParams(window.location.search);
   if (urlParams.get('payment') === 'success') {
-    alert('Payment successful! Your fee due date has been updated.');
-    // Strip from URL to avoid repeated alerts
+    if (typeof showToast === 'function') {
+      showToast('Payment successful. Your fee due date has been updated.', 'success');
+    }
+    // Strip from URL to avoid repeated toasts
     window.history.replaceState({}, document.title, window.location.pathname);
   }
 
@@ -89,7 +83,7 @@ async function loadDiet() {
       document.getElementById('diet-summary').innerHTML = `<p style="color:var(--text-muted);font-size:.9rem;">${diet.message}</p>`;
       return;
     }
-    const colors = { calories: '#ff6584', protein: '#6c63ff', carbs: '#22d3a5', fats: '#f59e0b' };
+    const colors = { calories: '#6c63ff', protein: '#6c63ff', carbs: '#6c63ff', fats: '#6c63ff' };
     const maxVals = { calories: 3000, protein: 200, carbs: 400, fats: 100 };
     const items = [
       { key: 'calories', label: 'Calories', val: diet.calories, unit: 'kcal' },
@@ -126,14 +120,18 @@ async function loadLogs() {
     if (!recent.length) {
       el.innerHTML = `
         <div class="empty-state">
-          <div class="empty-state-icon">🏋️</div>
+          <div class="empty-state-icon">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11v11h-11z"></path><path d="M6.5 9.5H3v5h3.5"></path><path d="M17.5 9.5H21v5h-3.5"></path><path d="M9.5 6.5V3h5v3.5"></path><path d="M9.5 17.5V21h5v-3.5"></path></svg>
+          </div>
           <div class="empty-state-text">No workouts logged yet.<br>Use the Quick Log to start!</div>
         </div>`;
       return;
     }
     el.innerHTML = recent.map(log => `
       <div class="log-entry">
-        <div class="log-badge">🔥</div>
+        <div class="log-badge">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11v11h-11z"></path><path d="M6.5 9.5H3v5h3.5"></path><path d="M17.5 9.5H21v5h-3.5"></path><path d="M9.5 6.5V3h5v3.5"></path><path d="M9.5 17.5V21h5v-3.5"></path></svg>
+        </div>
         <div style="flex:1">
           <div class="log-exercise-name">${log.exercise}</div>
           <div class="log-date">${new Date(log.date).toLocaleDateString()}</div>
@@ -179,17 +177,17 @@ async function loadProgress() {
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: '#1a1a2e',
-            borderColor: 'rgba(108,99,255,0.3)',
+            backgroundColor: '#1a1b21',
+            borderColor: 'rgba(255,255,255,0.1)',
             borderWidth: 1,
-            titleColor: '#eeeeff',
-            bodyColor: '#7777aa',
+            titleColor: '#e8e8ea',
+            bodyColor: '#a1a1a8',
             padding: 10
           }
         },
         scales: {
-          x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#7777aa' } },
-          y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#7777aa' } }
+          x: { grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#7c7c85' } },
+          y: { grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#7c7c85' } }
         }
       }
     });
@@ -215,7 +213,7 @@ async function handleQuickLog(e) {
       })
     });
     if (res._id) {
-      msgEl.textContent = '✅ Exercise logged!';
+      msgEl.textContent = 'Exercise logged';
       document.getElementById('quick-log-form').reset();
       loadLogs(); // refresh
       setTimeout(() => { msgEl.textContent = ''; }, 3000);

@@ -2,16 +2,19 @@
 
 :root {
     --kinetic-border: rgba(71, 71, 71, 0.15);
-    --kinetic-glow: 0 0 20px rgba(255, 255, 255, 0.1);
-    --kinetic-3d-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
 }
 
 .material-symbols-outlined {
     font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
 }
 
-.text-glow {
-    text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 
 /* Glassmorphism Shell */
@@ -22,26 +25,21 @@
     border-bottom: 1px solid var(--kinetic-border);
 }
 
-/* 3D Tactile Buttons */
+/* Tactile button press */
 .btn-3d {
     position: relative;
-    transition: all 0.1s ease;
-    box-shadow: 0 4px 0px rgba(255, 255, 255, 0.2);
+    transition: transform 0.1s ease;
 }
 
 .btn-3d:active {
-    transform: translateY(2px);
-    box-shadow: 0 2px 0px rgba(255, 255, 255, 0.1);
+    transform: scale(0.98);
 }
 
-/* 3D Parallax Hero */
-.hero-depth {
-    perspective: 1000px;
-}
-
-.hero-content {
-    transform-style: preserve-3d;
-    transition: transform 0.5s ease;
+/* Focus states */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
 }
 
 /* Tonal Stepping */

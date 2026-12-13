@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Invitation — KINETIC</title>
+  <meta name="description" content="Complete your admin registration for KINETIC" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="auth-wrapper">
+    <div class="brand">
+      <div class="brand-icon"><svg class="brand-icon-svg" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 11-13h-7l0-7z"></path></svg></div>
+      <h1 class="brand-name">KINETIC</h1>
+      <p class="brand-tagline">Admin Registration</p>
+    </div>
+
+    <div class="invite-info" id="invite-info" style="display: none;">
+      <div class="invite-badge">Invitation</div>
+      <p>Email: <strong id="invite-email">—</strong></p>
+      <p>Role: <strong id="invite-role">—</strong></p>
+      <p>Expires: <strong id="invite-expires">—</strong></p>
+    </div>
+
+    <!-- Register Form -->
+    <form class="auth-form" id="register-form" onsubmit="handleRegister(event)">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" id="reg-name" placeholder="John Doe" required />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="reg-password" placeholder="••••••••" required />
+      </div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" id="reg-confirm-password" placeholder="••••••••" required />
+      </div>
+      <div id="register-error" class="error-msg"></div>
+      <button type="submit" class="btn-primary" id="register-btn">
+        <span class="btn-text">Complete Registration</span>
+        <span class="btn-loader hidden"></span>
+      </button>
+    </form>
+
+    <div style="text-align: center; margin-top: 15px;">
+      <a href="index.html" style="color: var(--text-secondary); text-decoration: none; font-size: 0.9rem;">Back to Login</a>
+    </div>
+  </div>
+
+  <script src="src/api.js"></script>
+  <script src="src/auth.js"></script>
+  <script>
+    // Get token from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const token = urlParams.get('token');
+
+    async function initializePage() {
+      if (!token) {
+        document.getElementById('register-form').innerHTML = `
+          <div class="error-msg" style="text-align: center;">
+            <h3>Invalid Invitation</h3>
+            <p>No invitation token found in URL.</p>
+            <a href="index.html" class="btn-primary">Go to Login</a>
+          </div>
+        `;
+        return;
+      }
+
+      try {
+        const data = await authFetch(`/api/admin/accept-invitation?token=${token}`);
+
+        if (data.success && data.invitation) {
+          // Show invitation details
+          document.getElementById('invite-email').textContent = data.invitation.email;
+          document.getElementById('invite-role').textContent = data.invitation.role;
+          document.getElementById('invite-expires').textContent = new Date(data.invitation.expiresAt).toLocaleDateString();
+          document.getElementById('invite-info').style.display = 'block';
+        } else {
+          document.getElementById('register-form').innerHTML = `
+            <div class="error-msg" style="text-align: center;">
+              <h3>Invalid Invitation</h3>
+              <p>${data.message || 'This invitation is invalid or has expired.'}</p>
+              <a href="index.html" class="btn-primary">Go to Login</a>
+            </div>
+          `;
+        }
+      } catch (err) {
+        console.error('Failed to validate invitation:', err);
+        document.getElementById('register-form').innerHTML = `
+          <div class="error-msg" style="text-align: center;">
+            <h3>Error</h3>
+            <p>Failed to validate invitation. Please try again.</p>
+            <a href="index.html" class="btn-primary">Go to Login</a>
+          </div>
+        `;
+      }
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const btn = document.getElementById('register-btn');
+      const errEl = document.getElementById('register-error');
+      errEl.textContent = '';
+
+      const name = document.getElementById('reg-name').value;
+      const password = document.getElementById('reg-password').value;
+      const confirmPassword = document.getElementById('reg-confirm-password').value;
+
+      if (password !== confirmPassword) {
+        errEl.textContent = 'Passwords do not match';
+        return;
+      }
+
+      if (password.length < 8) {
+        errEl.textContent = 'Password must be at least 8 characters';
+        return;
+      }
+
+      setLoading(btn, true);
+      try {
+        const data = await authFetch('/api/admin/accept-invitation', {
+          method: 'POST',
+          body: JSON.stringify({ token, name, password })
+        });
+
+        if (data.token) {
+          localStorage.setItem('token', data.token);
+          window.location.href = 'admin.html';
+        } else {
+          errEl.textContent = data.message || 'Registration failed';
+        }
+      } catch (err) {
+        errEl.textContent = 'Network error. Try again.';
+      }
+      setLoading(btn, false);
+    }
+
+    function setLoading(btn, loading) {
+      btn.querySelector('.btn-text').classList.toggle('hidden', loading);
+      btn.querySelector('.btn-loader').classList.toggle('hidden', !loading);
+      btn.disabled = loading;
+    }
+
+    // Initialize on load
+    initializePage();
+  </script>
+</body>
+</html>

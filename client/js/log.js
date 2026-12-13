@@ -23,7 +23,9 @@ async function loadLogs() {
     if (!Array.isArray(logs) || !logs.length) {
       el.innerHTML = `
         <div class="empty-state">
-          <div class="empty-state-icon">🏋️</div>
+          <div class="empty-state-icon">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11v11h-11z"></path><path d="M6.5 9.5H3v5h3.5"></path><path d="M17.5 9.5H21v5h-3.5"></path><path d="M9.5 6.5V3h5v3.5"></path><path d="M9.5 17.5V21h5v-3.5"></path></svg>
+          </div>
           <div class="empty-state-text">No workouts logged yet.<br>Add your first one!</div>
         </div>`;
       return;
@@ -34,7 +36,9 @@ async function loadLogs() {
       const dateStr = date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
       return `
         <div class="log-entry">
-          <div class="log-badge">🔥</div>
+          <div class="log-badge">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11v11h-11z"></path><path d="M6.5 9.5H3v5h3.5"></path><path d="M17.5 9.5H21v5h-3.5"></path><path d="M9.5 6.5V3h5v3.5"></path><path d="M9.5 17.5V21h5v-3.5"></path></svg>
+          </div>
           <div style="flex:1;min-width:0">
             <div class="log-exercise-name">${log.exercise}</div>
             <div class="log-date">${dateStr}</div>
@@ -74,7 +78,7 @@ async function handleAddLog(e) {
     });
 
     if (res._id) {
-      msgEl.textContent = '✅ Exercise added!';
+      msgEl.textContent = 'Exercise added';
       document.getElementById('log-form').reset();
       document.getElementById('log-date').value = new Date().toISOString().split('T')[0];
       await loadLogs();

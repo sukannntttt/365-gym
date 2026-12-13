@@ -110,7 +110,7 @@
 </div>
 <h1 class="font-headline font-black text-6xl md:text-9xl uppercase leading-[0.85] tracking-tighter italic mb-8">
                 UNLEASH <br/>
-<span class="text-glow">KINETIC</span> <br/>
+KINETIC <br/>
                 ENERGY
             </h1>
 <p class="font-body text-on-surface-variant max-w-md text-lg mb-10 leading-relaxed">
@@ -305,13 +305,15 @@
 
 <script>
     // Hero 3D Parallax Effect
-    document.addEventListener('mousemove', (e) => {
-        const hero = document.querySelector('.hero-content');
-        if (!hero) return;
-        const x = (window.innerWidth / 2 - e.pageX) / 50;
-        const y = (window.innerHeight / 2 - e.pageY) / 50;
-        hero.style.transform = `rotateX(${y}deg) rotateY(${-x}deg)`;
-    });
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.addEventListener('mousemove', (e) => {
+            const hero = document.querySelector('.hero-content');
+            if (!hero) return;
+            const x = (window.innerWidth / 2 - e.pageX) / 50;
+            const y = (window.innerHeight / 2 - e.pageY) / 50;
+            hero.style.transform = `rotateX(${y}deg) rotateY(${-x}deg)`;
+        });
+    }
 </script>
 </body>
 </html>

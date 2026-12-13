@@ -1,4 +1,4 @@
-// ATHLETE TRAINING HUB — 365 FITNESS GYM
+// ATHLETE TRAINING HUB — KINETIC
 // High Performance Athletic System
 
 let userProfile = null;
@@ -501,15 +501,15 @@ function renderGymPlans(category) {
         <div class="athlete-card-badge badge-${plan.category}">${plan.category.toUpperCase()}</div>
         <h3 class="athlete-card-title">${plan.name}</h3>
         <div class="athlete-card-meta">
-          <span class="meta-item">🎯 ${plan.level}</span>
-          <span class="meta-item">⏱️ ${plan.duration}</span>
-          <span class="meta-item">📅 ${plan.daysPerWeek} Days/Wk</span>
+          <span class="meta-item">${plan.level}</span>
+          <span class="meta-item">${plan.duration}</span>
+          <span class="meta-item">${plan.daysPerWeek} Days/Wk</span>
         </div>
         <p class="athlete-card-desc">${plan.description}</p>
       </div>
       <div class="athlete-card-footer">
         <button class="view-plan-btn" onclick="openAthleteWorkoutModal('${plan.id}')">
-          🔍 View Full Plan & Exercises
+          View Full Plan & Exercises
         </button>
       </div>
     </div>
@@ -553,7 +553,7 @@ function openAthleteWorkoutModal(planId) {
     <!-- Rest Timer Widget inside Modal -->
     <div style="background:var(--surface2); border:1px solid var(--border); padding:0.75rem 1rem; border-radius:8px; margin-bottom:1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
       <div>
-        <strong style="color:var(--accent3); font-size:0.88rem;">⏱️ Live Rest Recovery Timer</strong>
+        <strong style="color:var(--accent3); font-size:0.88rem;">Live Rest Recovery Timer</strong>
         <div style="font-size:0.75rem; color:var(--text-muted);">Start rest interval countdown between sets</div>
       </div>
       <div style="display:flex; align-items:center; gap:0.5rem;">
@@ -565,11 +565,11 @@ function openAthleteWorkoutModal(planId) {
     </div>
 
     <div style="margin-bottom:1rem; font-size:0.85rem; color:var(--text-muted);">
-      <strong style="color:var(--accent3);">🔥 Warm-Up Routine:</strong> ${plan.warmup}
+      <strong style="color:var(--accent3);">Warm-Up Routine:</strong> ${plan.warmup}
     </div>
 
     <h3 style="font-size:1.05rem; color:var(--text); margin-top:1rem; margin-bottom:0.75rem; display:flex; justify-content:space-between; align-items:center;">
-      <span>🏋️ Exercises & Athletic Technique</span>
+      <span> Exercises & Athletic Technique</span>
       <span style="font-size:0.78rem; color:var(--text-muted); font-weight:normal;">Check off completed exercises</span>
     </h3>
     <table class="exercise-table">
@@ -595,7 +595,7 @@ function openAthleteWorkoutModal(planId) {
             <td style="font-weight:700; color:var(--text);">${ex.sets} × ${ex.reps}</td>
             <td>
               <button class="cat-btn" onclick="parseAndStartRest('${ex.rest}')" style="padding:0.2rem 0.45rem; font-size:0.75rem; white-space:nowrap;">
-                ⏱️ ${ex.rest}
+                 ${ex.rest}
               </button>
             </td>
             <td style="font-size:0.82rem; color:var(--text-muted);">${ex.technique}</td>
@@ -605,15 +605,15 @@ function openAthleteWorkoutModal(planId) {
     </table>
 
     <div style="margin-top:1.25rem; font-size:0.85rem; color:var(--text-muted);">
-      <strong style="color:var(--accent2);">🧘 Cool-Down Routine:</strong> ${plan.cooldown}
+      <strong style="color:var(--accent2);"> Cool-Down Routine:</strong> ${plan.cooldown}
     </div>
 
     <div style="margin-top:1.5rem; display:flex; flex-wrap:wrap; gap:0.75rem;">
       <button class="btn-primary" onclick="finishLiveWorkout('${plan.id}')" style="padding:0.6rem 1.25rem; font-size:0.88rem; flex:2; min-width:200px;">
-        ✅ Finish & Log Completed Workout
+         Finish & Log Completed Workout
       </button>
       <a href="${youtubeUrl}" target="_blank" rel="noopener" class="btn-secondary" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center; font-size:0.85rem; padding:0.6rem 1rem; background:var(--surface2); border:1px solid var(--border); color:var(--text); border-radius:8px; flex:1; min-width:140px;">
-        ▶️ Watch Video Demo
+        Watch Video Demo
       </a>
       <button class="view-plan-btn" onclick="closeAthleteModal()" style="width:auto; padding:0.6rem 1rem;">Close</button>
     </div>
@@ -708,9 +708,17 @@ async function finishLiveWorkout(planId) {
     });
 
     if (res && res.completionRecord) {
-      alert(`🎉 Workout Logged: ${plan.name}!\nGreat job completing ${completedExercises.length} exercises today.`);
+      if (typeof showToast === 'function') {
+        showToast(`Workout Logged: ${plan.name}! Great job completing ${completedExercises.length} exercises today.`, 'success');
+      } else {
+        console.log(`Workout Logged: ${plan.name}!`);
+      }
     } else {
-      alert(`🎉 Session Completed: ${plan.name}!`);
+      if (typeof showToast === 'function') {
+        showToast(`Session Completed: ${plan.name}!`, 'success');
+      } else {
+        console.log(`Session Completed: ${plan.name}!`);
+      }
     }
 
     closeAthleteModal();
@@ -718,7 +726,11 @@ async function finishLiveWorkout(planId) {
   } catch (err) {
     console.error('Failed to log workout completion:', err);
     closeAthleteModal();
-    alert(`🎉 Session completed: ${plan.name}!`);
+    if (typeof showToast === 'function') {
+      showToast(`Session completed: ${plan.name}!`, 'success');
+    } else {
+      console.log(`Session completed: ${plan.name}!`);
+    }
   }
 }
 
@@ -735,8 +747,7 @@ function initGroundSportPills() {
   if (!container) return;
 
   const sports = ['Volleyball', 'Cricket', 'Badminton', 'Sprinting', 'HYROX'];
-  const icons = { Volleyball: '🏐', Cricket: '🏏', Badminton: '🏸', Sprinting: '🏃', HYROX: '🔥' };
-
+  
   container.innerHTML = sports.map((s, idx) => `
     <div class="sport-pill ${idx === 0 ? 'active' : ''}" onclick="selectGroundSport('${s}', this)">
       <span class="sport-pill-icon">${icons[s]}</span>
@@ -784,13 +795,13 @@ function selectGroundSport(sportName, el) {
 
       <!-- Interactive Guidance Timer -->
       <div class="card" style="display:flex; flex-direction:column; justify-content:center; align-items:center;">
-        <h2 class="card-title">⏱️ Interactive Drill Timer</h2>
+        <h2 class="card-title"> Interactive Drill Timer</h2>
         <div class="timer-container" style="width:100%;">
           <div style="font-size:0.85rem; color:var(--text-muted);">Active Ground Session</div>
           <div class="timer-display" id="timer-val">00:00</div>
           <div class="timer-controls">
-            <button class="btn-primary" onclick="toggleTimer()" id="timer-toggle-btn">▶️ Start Drill</button>
-            <button class="cat-btn" onclick="resetTimer()">🔄 Reset</button>
+            <button class="btn-primary" onclick="toggleTimer()" id="timer-toggle-btn">Start Drill</button>
+            <button class="cat-btn" onclick="resetTimer()">Reset</button>
           </div>
         </div>
         <p style="font-size:0.8rem; color:var(--text-muted); text-align:center;">
@@ -806,10 +817,10 @@ function toggleTimer() {
   if (isTimerRunning) {
     clearInterval(timerInterval);
     isTimerRunning = false;
-    if (btn) btn.textContent = '▶️ Resume Drill';
+    if (btn) btn.textContent = ' Resume Drill';
   } else {
     isTimerRunning = true;
-    if (btn) btn.textContent = '⏸️ Pause';
+    if (btn) btn.textContent = ' Pause';
     timerInterval = setInterval(() => {
       timerSeconds++;
       updateTimerDisplay();
@@ -823,7 +834,7 @@ function resetTimer() {
   timerSeconds = 0;
   updateTimerDisplay();
   const btn = document.getElementById('timer-toggle-btn');
-  if (btn) btn.textContent = '▶️ Start Drill';
+  if (btn) btn.textContent = 'Start Drill';
 }
 
 function updateTimerDisplay() {
@@ -852,28 +863,28 @@ function updateAthleteDietUI() {
   if (macroGrid) {
     macroGrid.innerHTML = `
       <div class="stat-card">
-        <div class="stat-icon">🔥</div>
+        <div class="stat-icon"></div>
         <div class="stat-info">
           <div class="stat-value">${calories} kcal</div>
           <div class="stat-label">Daily Athletic Energy</div>
         </div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon">🥩</div>
+        <div class="stat-icon"></div>
         <div class="stat-info">
           <div class="stat-value">${protein}g</div>
           <div class="stat-label">Muscle Repair Protein</div>
         </div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon">🍚</div>
+        <div class="stat-icon"></div>
         <div class="stat-info">
           <div class="stat-value">${carbs}g</div>
           <div class="stat-label">Glycogen Carb Engine</div>
         </div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon">🥑</div>
+        <div class="stat-icon"></div>
         <div class="stat-info">
           <div class="stat-value">${fat}g</div>
           <div class="stat-label">Hormonal Healthy Fats</div>
@@ -899,21 +910,21 @@ function updateAthleteDietUI() {
     <div class="timeline-item">
       <div class="timeline-time">07:00 AM</div>
       <div class="timeline-body">
-        <div class="timeline-title">🌅 Pre-Training Hydration & Glycogen</div>
+        <div class="timeline-title"> Pre-Training Hydration & Glycogen</div>
         <div class="timeline-desc">1 Large Banana + 5 soaked Almonds + 500ml Water with a pinch of Pink Salt / ORS.</div>
       </div>
     </div>
     <div class="timeline-item">
       <div class="timeline-time">09:30 AM</div>
       <div class="timeline-body">
-        <div class="timeline-title">🥤 Post-Session Immediate Recovery Window</div>
+        <div class="timeline-title"> Post-Session Immediate Recovery Window</div>
         <div class="timeline-desc">${postShake}</div>
       </div>
     </div>
     <div class="timeline-item">
       <div class="timeline-time">01:30 PM</div>
       <div class="timeline-body">
-        <div class="timeline-title">🍛 High-Performance Lunch</div>
+        <div class="timeline-title"> High-Performance Lunch</div>
         <div class="timeline-desc">
           2 Whole Wheat Rotis / 1 Bowl Brown Rice + 150g ${proteinSource} + 1 Bowl Dal / Rajma + Green Salad + Curd.
         </div>
@@ -922,14 +933,14 @@ function updateAthleteDietUI() {
     <div class="timeline-item">
       <div class="timeline-time">05:30 PM</div>
       <div class="timeline-body">
-        <div class="timeline-title">🍎 Match / Training Afternoon Snack</div>
+        <div class="timeline-title"> Match / Training Afternoon Snack</div>
         <div class="timeline-desc">Roasted Chana (100g) + 1 Apple or Boiled Sweet Potato with Chaat Masala.</div>
       </div>
     </div>
     <div class="timeline-item">
       <div class="timeline-time">08:30 PM</div>
       <div class="timeline-body">
-        <div class="timeline-title">🌙 Recovery Dinner & Casein</div>
+        <div class="timeline-title"> Recovery Dinner & Casein</div>
         <div class="timeline-desc">
           Mixed Veg Sabzi + 100g ${type === 'non-veg' ? 'Grilled Fish / Chicken' : 'Low-Fat Paneer / Tofu'} + 1 Bowl Moong Dal + Warm Turmeric Milk before bed.
         </div>
@@ -1044,15 +1055,15 @@ function renderPRSummary() {
   });
 
   const labels = {
-    vertical_jump: '🦘 Vert Jump',
-    broad_jump: '📏 Broad Jump',
-    sprint_10m: '⚡ 10m Sprint',
-    sprint_30m: '🏃 30m Sprint',
-    sprint_100m: '🥇 100m Sprint',
-    pull_ups: '💪 Pull-ups',
-    iso_hold: '🧘 Iso Hold',
-    hyrox_time: '🔥 HYROX Time',
-    strength_pr: '🏋️ Strength PR'
+    vertical_jump: ' Vert Jump',
+    broad_jump: ' Broad Jump',
+    sprint_10m: ' 10m Sprint',
+    sprint_30m: ' 30m Sprint',
+    sprint_100m: ' 100m Sprint',
+    pull_ups: ' Pull-ups',
+    iso_hold: ' Iso Hold',
+    hyrox_time: ' HYROX Time',
+    strength_pr: ' Strength PR'
   };
 
   const keys = Object.keys(prs);
@@ -1128,13 +1139,13 @@ function renderWeeklySchedule() {
   const goal = userProfile?.primaryGoal || 'Explosive Power';
 
   let days = [
-    { day: 'Monday', title: `🏋️ Lower Body ${goal} & Vert Jump`, type: 'Gym Training', details: 'Depth jumps, Trap Bar Deadlifts, Spanish squat isometric holds.' },
-    { day: 'Tuesday', title: `🏟️ ${sport} Field Acceleration & COD`, type: 'Ground Drills', details: `Specific ${sport} agility drills, 10m crouch starts, split-step footwork.` },
-    { day: 'Wednesday', title: '🧘 Active Recovery & Mobility', type: 'Rest & Recovery', details: '30 min brisk walk, Copenhagen planks, foam rolling calves and quads.' },
-    { day: 'Thursday', title: `🏋️ Upper Body Push-Pull & ${sport} Power`, type: 'Gym Training', details: 'Weighted pull-ups, landmine rotational press, med ball slams.' },
-    { day: 'Friday', title: `🏟️ ${sport} Match Simulation & Drills`, type: 'Field / Court Practice', details: `High-intensity ${sport} specific court/field drills and match play.` },
-    { day: 'Saturday', title: '🔥 HYROX Work Capacity / Conditioning', type: 'Conditioning', details: 'Sled pushes, rowing intervals, farmer carries, wall balls.' },
-    { day: 'Sunday', title: '🌙 Full Rest & Glycogen Replenishment', type: 'Complete Rest', details: 'Tart cherry juice, passive stretching, 9 hours sleep.' }
+    { day: 'Monday', title: ` Lower Body ${goal} & Vert Jump`, type: 'Gym Training', details: 'Depth jumps, Trap Bar Deadlifts, Spanish squat isometric holds.' },
+    { day: 'Tuesday', title: ` ${sport} Field Acceleration & COD`, type: 'Ground Drills', details: `Specific ${sport} agility drills, 10m crouch starts, split-step footwork.` },
+    { day: 'Wednesday', title: ' Active Recovery & Mobility', type: 'Rest & Recovery', details: '30 min brisk walk, Copenhagen planks, foam rolling calves and quads.' },
+    { day: 'Thursday', title: ` Upper Body Push-Pull & ${sport} Power`, type: 'Gym Training', details: 'Weighted pull-ups, landmine rotational press, med ball slams.' },
+    { day: 'Friday', title: ` ${sport} Match Simulation & Drills`, type: 'Field / Court Practice', details: `High-intensity ${sport} specific court/field drills and match play.` },
+    { day: 'Saturday', title: ' HYROX Work Capacity / Conditioning', type: 'Conditioning', details: 'Sled pushes, rowing intervals, farmer carries, wall balls.' },
+    { day: 'Sunday', title: ' Full Rest & Glycogen Replenishment', type: 'Complete Rest', details: 'Tart cherry juice, passive stretching, 9 hours sleep.' }
   ];
 
   grid.innerHTML = days.map(d => `
@@ -1195,11 +1206,11 @@ async function confirmResetProfile() {
       userProfile = res.profile;
       applyUserProfileToUI();
       closeResetProfileModal();
-      alert('🔄 Sport profile reset to defaults.');
+      if (typeof showToast === 'function') { showToast('Sport profile reset to defaults', 'success'); }
     }
   } catch (err) {
     console.error('Failed to reset profile:', err);
-    alert('Failed to reset profile. Please try again.');
+    if (typeof showToast === 'function') { showToast('Failed to reset profile. Please try again.', 'error'); }
   }
 }
 
@@ -1255,17 +1266,17 @@ async function handleWizardSubmit(e) {
       userProfile = updated;
       applyUserProfileToUI();
       closeWizardModal();
-      alert('🎯 Profile updated and dashboard reconfigured!');
+      if (typeof showToast === 'function') { showToast('Profile updated and dashboard reconfigured', 'success'); }
     } else if (updated && updated.message) {
-      alert(`Error updating profile: ${updated.message}`);
+      if (typeof showToast === 'function') { showToast(`Error updating profile: ${updated.message}`, 'error'); }
     }
   } catch (err) {
     console.error('Failed to update athlete wizard:', err);
-    alert('Failed to save profile settings. Please try again.');
+    if (typeof showToast === 'function') { showToast('Failed to save profile settings. Please try again.', 'error'); }
   } finally {
     if (submitBtn) {
       submitBtn.disabled = false;
-      submitBtn.textContent = '💾 Save & Reconfigure Dashboard';
+      submitBtn.textContent = ' Save & Reconfigure Dashboard';
     }
   }
 }
@@ -1305,7 +1316,7 @@ function applyUserProfileToUI() {
   const todayTitle = document.getElementById('today-session-title');
   const todayDesc = document.getElementById('today-session-desc');
   if (todayTitle && todayDesc) {
-    todayTitle.textContent = `🏋️ ${sport} — ${goal} Focus`;
+    todayTitle.textContent = ` ${sport} — ${goal} Focus`;
     todayDesc.textContent = `Customized for ${userProfile.positionOrEvent || sport} at ${level} level (${eq}, ${days} days/week, ${dur}).`;
   }
 

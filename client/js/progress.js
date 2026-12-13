@@ -59,14 +59,14 @@ function renderChart() {
         data: weights,
         borderColor: '#6c63ff',
         backgroundColor: 'rgba(108,99,255,0.12)',
-        borderWidth: 2.5,
+        borderWidth: 2,
         fill: true,
         tension: 0.4,
         pointBackgroundColor: '#6c63ff',
-        pointBorderColor: '#fff',
+        pointBorderColor: '#0f0f1a',
         pointBorderWidth: 2,
-        pointRadius: 5,
-        pointHoverRadius: 8
+        pointRadius: 3,
+        pointHoverRadius: 5
       }]
     },
     options: {
@@ -74,12 +74,12 @@ function renderChart() {
       plugins: {
         legend: { display: false },
         tooltip: {
-          backgroundColor: '#1a1a2e',
-          borderColor: 'rgba(108,99,255,0.3)',
+          backgroundColor: '#1a1b21',
+          borderColor: 'rgba(255,255,255,0.1)',
           borderWidth: 1,
-          titleColor: '#eeeeff',
-          bodyColor: '#7777aa',
-          padding: 12,
+          titleColor: '#e8e8ea',
+          bodyColor: '#a1a1a8',
+          padding: 10,
           callbacks: {
             label: ctx => `Weight: ${ctx.parsed.y} kg`
           }
@@ -87,12 +87,12 @@ function renderChart() {
       },
       scales: {
         x: {
-          grid: { color: 'rgba(255,255,255,0.05)' },
-          ticks: { color: '#7777aa', font: { family: 'Outfit' } }
+          grid: { color: 'rgba(255,255,255,0.06)' },
+          ticks: { color: '#7c7c85', font: { family: 'Outfit' } }
         },
         y: {
-          grid: { color: 'rgba(255,255,255,0.05)' },
-          ticks: { color: '#7777aa', font: { family: 'Outfit' }, callback: v => `${v} kg` }
+          grid: { color: 'rgba(255,255,255,0.06)' },
+          ticks: { color: '#7c7c85', font: { family: 'Outfit' }, callback: v => `${v} kg` }
         }
       }
     }
@@ -145,7 +145,9 @@ function renderTable() {
   if (!allEntries.length) {
     el.innerHTML = `
       <div class="empty-state">
-        <div class="empty-state-icon">📊</div>
+        <div class="empty-state-icon">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
+        </div>
         <div class="empty-state-text">No entries yet. Log your first weight!</div>
       </div>`;
     return;
@@ -201,7 +203,7 @@ async function handleAddProgress(e) {
     });
 
     if (res._id) {
-      msgEl.textContent = '✅ Weight logged!';
+      msgEl.textContent = 'Weight logged';
       document.getElementById('progress-form').reset();
       document.getElementById('prog-date').value = new Date().toISOString().split('T')[0];
       await loadProgress();

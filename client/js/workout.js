@@ -18,7 +18,9 @@ let userGoal = null;
     if (!Array.isArray(allPlans) || !allPlans.length) {
       document.getElementById('workout-grid').innerHTML = `
         <div class="empty-state" style="grid-column:1/-1;padding:4rem">
-          <div class="empty-state-icon">🏋️</div>
+          <div class="empty-state-icon">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11v11h-11z"></path><path d="M6.5 9.5H3v5h3.5"></path><path d="M17.5 9.5H21v5h-3.5"></path><path d="M9.5 6.5V3h5v3.5"></path><path d="M9.5 17.5V21h5v-3.5"></path></svg>
+          </div>
           <div class="empty-state-text">No workout plans available yet.</div>
         </div>`;
       return;
@@ -61,7 +63,9 @@ function renderPlans(plans) {
   if (!plans.length) {
     document.getElementById('workout-grid').innerHTML = `
       <div class="empty-state" style="grid-column:1/-1;padding:3rem">
-        <div class="empty-state-icon">🔍</div>
+        <div class="empty-state-icon">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </div>
         <div class="empty-state-text">No plans found for this goal.</div>
       </div>`;
     return;

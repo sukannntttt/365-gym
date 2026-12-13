@@ -1,105 +1,134 @@
-document.addEventListener('DOMContentLoaded', async () => {
-  if (!requireAuth()) return;
+// Admin panel JavaScript
 
-  const currentUser = await getMe();
-  if (!currentUser || currentUser.role !== 'admin') {
-    document.querySelector('.main-content').innerHTML = `
-      <div class="card" style="text-align: center; padding: 4rem;">
-        <h1 style="color: #ff6b6b; font-size: 4rem; margin-bottom: 1rem;">🚫</h1>
-        <h2>Access Denied</h2>
-        <p class="page-sub">You do not have administrator privileges to view this page.</p>
-        <a href="dashboard.html" class="btn-primary" style="display: inline-block; margin-top: 1rem;">Back to Dashboard</a>
-      </div>
+async function showToast(message, type = 'info') {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = `toast toast-${type}`;
+  toast.innerHTML = `<span>${message}</span>`;
+
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    if (toast.parentNode) toast.remove();
+  }, 4000);
+}
+
+async function loadAdminStats() {
+  try {
+    const data = await authFetch('/api/admin/users');
+    if (data.success && data.users) {
+      document.getElementById('stat-total-users').textContent = data.totalUsers;
+      document.getElementById('stat-total-workouts').textContent = data.totalWorkouts;
+      document.getElementById('stat-total-progress').textContent = data.totalProgress;
+
+      renderUsersTable(data.users);
+    }
+  } catch (err) {
+    console.error('Failed to load admin stats:', err);
+    await showToast('Failed to load admin stats', 'error');
+  }
+}
+
+function renderUsersTable(users) {
+  const tbody = document.getElementById('users-tbody');
+  tbody.innerHTML = '';
+
+  users.forEach(user => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${user.name}</td>
+      <td>${user.email}</td>
+      <td>${user.age || '—'}</td>
+      <td>${user.goal || '—'}</td>
+      <td>${user.pendingTxnId ? `${user.pendingTxnId} (${user.pendingTier || '—'})` : (user.feeDueDate ? new Date(user.feeDueDate).toLocaleDateString() : '—')}</td>
+      <td>${user.membershipTier || 'Free'}</td>
+      <td><span class="role-${user.role}">${user.role}</span></td>
+      <td>
+        ${user.role !== 'superAdmin' ? `<button class="btn-sm" onclick="promoteUser('${user.email}')">Promote to Admin</button>` : ''}
+      </td>
     `;
+    tbody.appendChild(tr);
+  });
+}
+
+async function promoteUser(email) {
+  // Use custom confirm dialog
+  const confirmed = await window.showConfirm('Confirm Promotion', `Promote ${email} to admin?`);
+  if (!confirmed) return;
+
+  try {
+    const data = await authFetch('/api/admin/promote', {
+      method: 'POST',
+      body: JSON.stringify({ email })
+    });
+
+    if (data.success) {
+      await showToast('User promoted successfully', 'success');
+      loadAdminStats();
+    } else {
+      await showToast(data.message || 'Failed to promote user', 'error');
+    }
+  } catch (err) {
+    console.error('Promote error:', err);
+    await showToast('Network error. Try again.', 'error');
+  }
+}
+
+// Admin Invitations
+async function openInviteModal() {
+  // Use custom prompt dialog
+  const email = await window.showPrompt('Invite Admin', 'Enter email to invite:', '');
+  if (!email) return;
+
+  const role = await window.showConfirm('Select Role', 'Invite as superAdmin?') ? 'superAdmin' : 'admin';
+
+  try {
+    const data = await authFetch('/api/admin/invitations', {
+      method: 'POST',
+      body: JSON.stringify({ email, role })
+    });
+
+    if (data.success) {
+      await showToast(`Invitation sent to ${email}! Token: ${data.invitation.token}`, 'success');
+    } else {
+      await showToast(data.message || 'Failed to send invitation', 'error');
+    }
+  } catch (err) {
+    console.error('Invitation error:', err);
+    await showToast('Network error. Try again.', 'error');
+  }
+}
+
+async function loadInvitations() {
+  try {
+    const data = await authFetch('/api/admin/invitations');
+    if (data.success) {
+      console.log('Invitations:', data.invitations);
+    }
+  } catch (err) {
+    console.error('Failed to load invitations:', err);
+  }
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', async () => {
+  const user = await getMe();
+  if (!user || user.role !== 'admin' && user.role !== 'superAdmin') {
+    window.location.href = 'dashboard.html';
     return;
   }
 
-  setTimeout(() => {
-    const adminNav = document.getElementById('admin-nav');
-    if (adminNav) adminNav.classList.add('active');
-  }, 100);
+  loadAdminStats();
+  loadInvitations();
 
-  try {
-    const data = await authFetch('/api/admin/users');
-    
-    document.getElementById('stat-total-users').textContent = data.totalUsers || 0;
-    document.getElementById('stat-total-workouts').textContent = data.totalWorkouts || 0;
-    document.getElementById('stat-total-progress').textContent = data.totalProgress || 0;
-
-    const tbody = document.getElementById('users-tbody');
-    if (data.users && data.users.length > 0) {
-      tbody.innerHTML = '';
-      data.users.forEach(u => {
-        const tr = document.createElement('tr');
-        
-        const userGoal = u.goal ? (u.goal.charAt(0).toUpperCase() + u.goal.slice(1)) : 'Unknown';
-        
-        let feeDateStr = '—';
-        let feeStatusColor = 'var(--text-secondary)';
-        if (u.feeDueDate) {
-          const due = new Date(u.feeDueDate);
-          feeDateStr = due.toLocaleDateString();
-          if (due < new Date()) feeStatusColor = '#ff6b6b'; 
-          else if (due.getTime() - new Date().getTime() < 5 * 24 * 60 * 60 * 1000) feeStatusColor = '#feca57'; 
-          else feeStatusColor = '#1dd1a1'; 
-        }
-
-        if (u.pendingTxnId) {
-          feeDateStr += `<br><span style="color:#feca57; font-size:0.75rem; font-weight:bold;">Txn: ${u.pendingTxnId} [${u.pendingTier || 'PRO'}]</span>`;
-        }
-        
-        let roleHtml = `<span class="role-user">User</span>`;
-        if (u.role === 'admin') {
-          roleHtml = `<span class="role-admin">Admin</span>`;
-        }
-
-        tr.innerHTML = `
-          <td style="font-weight: 500;">${u.name || '—'}</td>
-          <td style="color: var(--text-secondary);">${u.email}</td>
-          <td>${u.age || '—'}</td>
-          <td>${userGoal}</td>
-          <td style="color: ${feeStatusColor}; font-weight: bold;">${feeDateStr}</td>
-          <td><span style="font-weight: 800; font-size: 0.75rem; padding: 3px 8px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: ${u.membershipTier === 'Elite' ? '#f59e0b' : (u.membershipTier === 'Pro' ? '#6366f1' : 'var(--text-muted)')}">${(u.membershipTier || 'Free').toUpperCase()}</span></td>
-          <td>${roleHtml}</td>
-          <td>
-            <button class="btn-primary" style="padding: 4px 10px; font-size: 0.8rem;" onclick="markPaid('${u._id}')">Mark Paid</button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-    } else {
-      tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--text-secondary);">No users found.</td></tr>`;
-    }
-    
-  } catch (err) {
-    console.error('Failed to load admin stats:', err);
-    document.getElementById('users-tbody').innerHTML = `
-      <tr><td colspan="7" style="text-align: center; color: #ff6b6b;">Error loading data. Are you an admin?</td></tr>
-    `;
+  // Add invitation button to page header
+  const header = document.querySelector('.page-header');
+  if (header && user.role === 'superAdmin') {
+    const btn = document.createElement('button');
+    btn.className = 'btn-primary';
+    btn.style.marginLeft = '1rem';
+    btn.textContent = 'Invite New Admin';
+    btn.onclick = openInviteModal;
+    header.appendChild(btn);
   }
 });
-
-// Admin global function: Mark Paid
-window.markPaid = async function(userId) {
-  if (!confirm('Mark fee as paid? This will add 30 days to their due date.')) return;
-  
-  try {
-    const res = await fetch(BASE + '/api/admin/pay-fee/' + userId, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + localStorage.getItem('token')
-      }
-    });
-
-    if (res.ok) {
-      alert('Fee updated successfully! +30 Days added.');
-      location.reload(); 
-    } else {
-      alert('Failed to update fee.');
-    }
-  } catch (err) {
-    console.error(err);
-    alert('An error occurred.');
-  }
-};

@@ -1,0 +1,6 @@
+tree 2798f1c21d7db53117c9f532df8c56f03ef5cd33
+parent 89b123181ea776829d81d4aac3a4edf79392bc7b
+author Sukant Rai <85633678+sukannntttt@users.noreply.github.com> 1775408054 +0530
+committer Sukant Rai <85633678+sukannntttt@users.noreply.github.com> 1775408054 +0530
+
+Convert backend to regular folder and fix build script

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KINETIC — My Gym QR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <style>
+    .qr-section {
+      padding: 2rem 0;
+    }
+    .qr-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .qr-container {
+      background: #000;
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      margin: 1.5rem auto;
+      max-width: 280px;
+      max-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    }
+    #qr-canvas {
+      width: 260px;
+      height: 260px;
+    }
+    .qr-refresh {
+      margin-top: 1.5rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.8rem 1.5rem;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .qr-refresh:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .status-active {
+      background: rgba(34, 211, 165, 0.1);
+      color: var(--success);
+      border: 1px solid rgba(34, 211, 165, 0.2);
+    }
+    .status-revoked {
+      background: rgba(255, 91, 109, 0.1);
+      color: var(--error);
+      border: 1px solid rgba(255, 91, 109, 0.2);
+    }
+    .token-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-top: 1.5rem;
+    }
+    .token-display {
+      background: var(--surface3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.5rem;
+      font-family: 'Outfit', monospace;
+      font-size: 1.2rem;
+      color: var(--text);
+      text-align: center;
+      word-break: break-all;
+      margin-bottom: 1rem;
+    }
+    .token-timer {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .btn-rotate {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.8rem 1.5rem;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: all var(--transition);
+    }
+    .btn-rotate:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn-rotate:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .info-text {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+    }
+    .card {
+      margin-bottom: 1.5rem;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+    .card-header h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .card-link {
+      font-size: 0.85rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .card-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <svg class="brand-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11v11h-11z"></path><path d="M6.5 9.5H3v5h3.5"></path><path d="M17.5 9.5H21v5h-3.5"></path><path d="M9.5 6.5V3h5v3.5"></path><path d="M9.5 17.5V21h5v-3.5"></path></svg>
+      <span class="brand-name">KINETIC</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item" id="nav-dashboard">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5"></path><path d="M5 8.5V21h14V8.5"></path><path d="M9 21v-6h6v6"></path></svg><span>Dashboard</span>
+      </a>
+      <a href="workout.html" class="nav-item" id="nav-workout">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11v11h-11z"></path><path d="M6.5 9.5H3v5h3.5"></path><path d="M17.5 9.5H21v5h-3.5"></path><path d="M9.5 6.5V3h5v3.5"></path><path d="M9.5 17.5V21h5v-3.5"></path></svg><span>Workouts</span>
+      </a>
+      <a href="athlete.html" class="nav-item" id="nav-athlete">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 11-13h-7l0-7z"></path></svg><span>Athlete Training</span>
+      </a>
+      <a href="diet.html" class="nav-item" id="nav-diet">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg><span>Diet Plan</span>
+      </a>
+      <a href="log.html" class="nav-item" id="nav-log">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg><span>Workout Log</span>
+      </a>
+      <a href="progress.html" class="nav-item" id="nav-progress">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg><span>Progress</span>
+      </a>
+      <a href="bmi.html" class="nav-item" id="nav-bmi">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg><span>BMI Calculator</span>
+      </a>
+      <a href="my-qr.html" class="nav-item active" id="nav-qr">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><rect x="7" y="7" width="10" height="10"></rect></svg><span>My Gym QR</span>
+      </a>
+      <a href="settings.html" class="nav-item" id="nav-settings">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg><span>Settings</span>
+      </a>
+    </nav>
+    <button class="logout-btn" onclick="logout()">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> Logout
+    </button>
+  </aside>
+
+  <!-- Mobile Top Bar -->
+  <header class="mobile-header">
+    <button class="hamburger" onclick="toggleSidebar()" id="hamburger-btn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+    <span class="brand-name">KINETIC</span>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="page-header">
+      <div>
+        <h1>My Gym QR</h1>
+        <p class="page-sub">Your unique membership pass for gym check-in</p>
+      </div>
+      <div class="date-pill"><span id="today-date"></span></div>
+    </div>
+
+    <!-- QR Pass Card -->
+    <div class="qr-section">
+      <div class="qr-card" id="qr-card">
+        <div class="status-badge" id="qr-status">
+          <span class="status-indicator"></span>
+          <span id="status-text">Active</span>
+        </div>
+        <div class="qr-container">
+          <canvas id="qr-canvas" width="260" height="260"></canvas>
+        </div>
+        <div class="info-text" id="qr-instruction">
+          Scan this QR at the gym entrance to check in
+        </div>
+        <button class="qr-refresh" id="regenerate-btn" onclick="regenerateQR()">
+          Regenerate QR
+        </button>
+      </div>
+
+      <div class="token-card">
+        <div class="card-header">
+          <h2>Scan Token</h2>
+          <button class="btn-rotate" id="rotate-btn" onclick="rotateToken()">
+            Regenerate Token
+          </button>
+        </div>
+        <div class="token-display" id="token-display">Loading...</div>
+        <div class="token-timer" id="token-timer">00:00</div>
+        <div class="info-text">
+          Short-lived token for secure scanning. Regenerates every 5 minutes or on demand.
+        </div>
+      </div>
+    </div>
+
+    <script src="src/api.js"></script>
+    <script src="src/auth.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+      // Membership status and QR state
+      let currentUser = null;
+      let memberQR = null;
+      let qrToken = null;
+      let tokenTimer = null;
+      let qrCode = null;
+
+      // Initialize
+      (async () => {
+        if (!requireAuth()) return;
+
+        try {
+          currentUser = await authFetch('/api/auth/me');
+
+          // Load QR pass
+          const qrRes = await authFetch('/api/qr/pass');
+          if (qrRes.success) {
+            memberQR = qrRes.qrPass;
+
+            // Check if we have a preview token in localStorage (one-time flow)
+            const previewToken = localStorage.getItem('qrPreviewToken');
+            if (previewToken && memberQR.previewToken === previewToken) {
+              // Use preview endpoint to get the actual QR identifier
+              const previewRes = await authFetch(`/api/qr/preview/${previewToken}`);
+              if (previewRes.success && previewRes.qrIdentifier) {
+                memberQR.qrIdentifier = previewRes.qrIdentifier;
+                renderQRPass(memberQR);
+                localStorage.removeItem('qrPreviewToken');
+              } else {
+                renderQRPass(memberQR);
+              }
+            } else {
+              renderQRPass(memberQR);
+            }
+          } else {
+            // No QR pass - generate one (one-time preview flow)
+            const genRes = await authFetch('/api/qr/generate', {
+              method: 'POST'
+            });
+            if (genRes.success && genRes.previewToken) {
+              // Store preview token for one-time retrieval
+              localStorage.setItem('qrPreviewToken', genRes.previewToken);
+
+              // Get the actual QR identifier via preview endpoint
+              const previewRes = await authFetch(`/api/qr/preview/${genRes.previewToken}`);
+              if (previewRes.success && previewRes.qrIdentifier) {
+                memberQR = { ...genRes, qrIdentifier: previewRes.qrIdentifier };
+                renderQRPass(memberQR);
+                localStorage.removeItem('qrPreviewToken');
+              } else {
+                memberQR = genRes;
+                renderQRPass(memberQR);
+              }
+
+              // Also load the token
+              const tokenRes = await authFetch('/api/qr/rotate-token', {
+                method: 'POST'
+              });
+              if (tokenRes.success) {
+                qrToken = tokenRes;
+                renderToken(tokenRes);
+                startTokenTimer(tokenRes.expiresAt);
+              }
+            }
+          }
+
+          document.getElementById('today-date').textContent =
+            new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+        } catch (err) {
+          console.error('Init error:', err);
+        }
+      })();
+
+      function renderQRPass(pass) {
+        const statusEl = document.getElementById('qr-status');
+        const statusTextEl = document.getElementById('status-text');
+        const qrContainer = document.getElementById('qr-canvas');
+
+        statusEl.className = `status-badge ${pass.status === 'active' ? 'status-active' : 'status-revoked'}`;
+        statusTextEl.textContent = pass.status.charAt(0).toUpperCase() + pass.status.slice(1);
+
+        if (qrCode) {
+          qrCode.clear();
+        }
+        qrCode = new QRCode(document.getElementById('qr-canvas'), {
+          text: memberQR.qrIdentifier,
+          width: 260,
+          height: 260,
+          colorDark: '#000000',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      }
+
+      function renderToken(tokenData) {
+        qrToken = tokenData;
+        const displayEl = document.getElementById('token-display');
+        const timerEl = document.getElementById('token-timer');
+        
+        if (displayEl) displayEl.textContent = tokenData.token;
+        if (timerEl) {
+          startTokenTimer(tokenData.expiresAt);
+        }
+      }
+
+      function startTokenTimer(expiresAt) {
+        if (tokenTimer) clearInterval(tokenTimer);
+        
+        const timerEl = document.getElementById('token-timer');
+        const updateTimer = () => {
+          const now = new Date();
+          const expiry = new Date(expiresAt);
+          const diff = expiry - now;
+          
+          if (diff <= 0) {
+            timerEl.textContent = 'Expired';
+            timerEl.style.color = 'var(--error)';
+            clearInterval(tokenTimer);
+            return;
+          }
+          
+          const mins = Math.floor(diff / 60000);
+          const secs = Math.floor((diff % 60000) / 1000);
+          timerEl.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        };
+        
+        updateTimer();
+        tokenTimer = setInterval(updateTimer, 1000);
+      }
+
+      async function regenerateQR() {
+        const btn = document.getElementById('regenerate-btn');
+        btn.disabled = true;
+        btn.textContent = 'Regenerating...';
+
+        try {
+          const res = await authFetch('/api/qr/generate', {
+            method: 'POST'
+          });
+          if (res.success && res.previewToken) {
+            // Store preview token for one-time retrieval
+            localStorage.setItem('qrPreviewToken', res.previewToken);
+
+            // Get the actual QR identifier via preview endpoint
+            const previewRes = await authFetch('/api/qr/preview/' + res.previewToken);
+            if (previewRes.success && previewRes.qrIdentifier) {
+              memberQR = { ...res, qrIdentifier: previewRes.qrIdentifier };
+              renderQRPass(memberQR);
+              localStorage.removeItem('qrPreviewToken');
+            } else {
+              memberQR = res;
+              renderQRPass(memberQR);
+            }
+
+            // Also rotate token
+            const tokenRes = await authFetch('/api/qr/rotate-token', {
+              method: 'POST'
+            });
+            if (tokenRes.success) {
+              qrToken = tokenRes;
+              renderToken(tokenRes);
+              startTokenTimer(tokenRes.expiresAt);
+            }
+          } else {
+            alert(res.message || 'Failed to regenerate QR');
+          }
+        } catch (err) {
+          alert('Error regenerating QR');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Regenerate QR';
+        }
+      }
+
+      async function rotateToken() {
+        const btn = document.getElementById('rotate-btn');
+        btn.disabled = true;
+        btn.textContent = 'Rotating...';
+        
+        try {
+          const res = await authFetch('/api/qr/rotate-token', {
+            method: 'POST'
+          });
+          if (res.success) {
+            qrToken = res;
+            renderToken(res);
+            startTokenTimer(res.expiresAt);
+          } else {
+            alert(res.message || 'Failed to rotate token');
+          }
+        } catch (err) {
+          alert('Error rotating token');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Regenerate Token';
+        }
+      }
+    </script>
+  </main>
+
+  <script src="src/api.js"></script>
+  <script src="src/auth.js"></script>
+</body>
+</html>

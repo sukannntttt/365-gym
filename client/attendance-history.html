@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attendance History — KINETIC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <style>
+    .attendance-section {
+      padding: 2rem 0;
+    }
+    .stats-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .stat-row:last-child {
+      border-bottom: none;
+    }
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .attendance-table {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-top: 1.5rem;
+    }
+    .attendance-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .attendance-table th {
+      background: var(--surface2);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .attendance-table td {
+      padding: 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .attendance-table tr:last-child td {
+      border-bottom: none;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .status-active {
+      background: rgba(34, 211, 165, 0.1);
+      color: var(--success);
+    }
+    .status-completed {
+      background: rgba(108, 99, 255, 0.1);
+      color: var(--accent);
+    }
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-muted);
+    }
+    .empty-state-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <svg class="brand-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11v11h-11z"></path><path d="M6.5 9.5H3v5h3.5"></path><path d="M17.5 9.5H21v5h-3.5"></path><path d="M9.5 6.5V3h5v3.5"></path><path d="M9.5 17.5V21h5v-3.5"></path></svg>
+      <span class="brand-name">KINETIC</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item" id="nav-dashboard">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5"></path><path d="M5 8.5V21h14V8.5"></path><path d="M9 21v-6h6v6"></path></svg><span>Dashboard</span>
+      </a>
+      <a href="workout.html" class="nav-item" id="nav-workout">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11v11h-11z"></path><path d="M6.5 9.5H3v5h3.5"></path><path d="M17.5 9.5H21v5h-3.5"></path><path d="M9.5 6.5V3h5v3.5"></path><path d="M9.5 17.5V21h5v-3.5"></path></svg><span>Workouts</span>
+      </a>
+      <a href="athlete.html" class="nav-item" id="nav-athlete">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 11-13h-7l0-7z"></path></svg><span>Athlete Training</span>
+      </a>
+      <a href="diet.html" class="nav-item" id="nav-diet">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg><span>Diet Plan</span>
+      </a>
+      <a href="log.html" class="nav-item" id="nav-log">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg><span>Workout Log</span>
+      </a>
+      <a href="progress.html" class="nav-item" id="nav-progress">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg><span>Progress</span>
+      </a>
+      <a href="bmi.html" class="nav-item" id="nav-bmi">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg><span>BMI Calculator</span>
+      </a>
+      <a href="my-qr.html" class="nav-item" id="nav-qr">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><rect x="7" y="7" width="10" height="10"></rect></svg><span>My Gym QR</span>
+      </a>
+      <a href="attendance-history.html" class="nav-item active" id="nav-attendance">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg><span>Attendance History</span>
+      </a>
+      <a href="settings.html" class="nav-item" id="nav-settings">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg><span>Settings</span>
+      </a>
+    </nav>
+    <button class="logout-btn" onclick="logout()">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> Logout
+    </button>
+  </aside>
+
+  <!-- Mobile Top Bar -->
+  <header class="mobile-header">
+    <button class="hamburger" onclick="toggleSidebar()" id="hamburger-btn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+    <span class="brand-name">KINETIC</span>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="page-header">
+      <div>
+        <h1>Attendance History</h1>
+        <p class="page-sub">Your gym check-in and check-out records</p>
+      </div>
+      <div class="date-pill"><span id="today-date"></span></div>
+    </div>
+
+    <!-- Attendance Stats -->
+    <div class="attendance-section">
+      <div class="stats-card">
+        <div class="stat-row">
+          <span class="stat-label">Total Visits</span>
+          <span class="stat-value" id="total-visits">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Total Duration</span>
+          <span class="stat-value" id="total-duration">0 min</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Average Visit Duration</span>
+          <span class="stat-value" id="avg-duration">0 min</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Last Visit</span>
+          <span class="stat-value" id="last-visit">—</span>
+        </div>
+      </div>
+
+      <!-- Attendance Table -->
+      <div class="attendance-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Check-in</th>
+              <th>Check-out</th>
+              <th>Duration</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="attendance-body">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script src="src/api.js"></script>
+    <script src="src/auth.js"></script>
+    <script>
+      // Initialize
+      (async () => {
+        if (!requireAuth()) return;
+
+        try {
+          const user = await authFetch('/api/auth/me');
+          document.getElementById('today-date').textContent =
+            new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+
+          // Load attendance history
+          const res = await authFetch('/api/attendance/history');
+          if (res.success) {
+            renderAttendance(res.attendance);
+          }
+        } catch (err) {
+          console.error('Init error:', err);
+        }
+      })();
+
+      function renderAttendance(attendance) {
+        const tbody = document.getElementById('attendance-body');
+        const totalVisits = document.getElementById('total-visits');
+        const totalDuration = document.getElementById('total-duration');
+        const avgDuration = document.getElementById('avg-duration');
+        const lastVisit = document.getElementById('last-visit');
+
+        if (!attendance || attendance.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="5" class="empty-state">
+                <div class="empty-state-icon"><svg class="" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg></div>
+                <p>No attendance records yet.</p>
+                <p>Scan your QR pass at the gym entrance to start tracking visits.</p>
+              </td>
+            </tr>
+          `;
+          totalVisits.textContent = '0';
+          totalDuration.textContent = '0 min';
+          avgDuration.textContent = '0 min';
+          lastVisit.textContent = '—';
+          return;
+        }
+
+        let totalMins = 0;
+        let completedCount = 0;
+
+        tbody.innerHTML = attendance.map(a => {
+          const checkIn = new Date(a.checkInTime);
+          const checkOut = a.checkOutTime ? new Date(a.checkOutTime) : null;
+          const duration = a.durationMinutes || 0;
+          
+          if (a.attendanceStatus === 'completed') {
+            totalMins += duration;
+            completedCount++;
+          }
+
+          const checkInStr = checkIn.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' ' + checkIn.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+          const checkOutStr = checkOut ? checkOut.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) : '—';
+          const durationStr = a.checkOutTime ? `${a.durationMinutes} min` : '—';
+          
+          const statusClass = a.attendanceStatus === 'completed' ? 'status-completed' : 'status-active';
+          const statusText = a.attendanceStatus === 'completed' ? 'Completed' : 'Active';
+
+          return `
+            <tr>
+              <td>${checkInStr}</td>
+              <td>${checkIn.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}</td>
+              <td>${checkOutStr}</td>
+              <td>${durationStr}</td>
+              <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+            </tr>
+          `;
+        }).join('');
+
+        totalVisits.textContent = attendance.length;
+        totalDuration.textContent = `${totalMins} min`;
+        avgDuration.textContent = completedCount > 0 ? `${Math.round(totalMins / completedCount)} min` : '0 min';
+
+        // Last visit
+        const lastVisit = attendance[0];
+        if (lastVisit) {
+          const lastVisitDate = new Date(lastVisit.checkInTime);
+          lastVisit.textContent = lastVisitDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+      }
+    </script>
+  </main>
+
+  <script src="src/api.js"></script>
+  <script src="src/auth.js"></script>
+</body>
+</html>

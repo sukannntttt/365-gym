@@ -1,5 +1,5 @@
 /* ============================================================
-   ATHLETE TRAINING SPECIFIC STYLES (365 FITNESS GYM)
+   ATHLETE TRAINING SPECIFIC STYLES (KINETIC)
    ============================================================ */
 
 /* Top Sub-Navigation Tabs */
@@ -138,8 +138,8 @@
   gap: 0.35rem;
   font-size: 0.72rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+
+
   padding: 0.25rem 0.6rem;
   border-radius: 4px;
   width: fit-content;
@@ -268,8 +268,8 @@
 .exercise-table th {
   color: var(--text-muted);
   font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+
+
 }
 .exercise-name {
   font-weight: 700;
@@ -292,12 +292,11 @@
 }
 .timer-display {
   font-size: 3.2rem;
-  font-weight: 900;
-  letter-spacing: 2px;
+  font-weight: 600;
   color: var(--accent3);
   font-family: monospace;
+  font-variant-numeric: tabular-nums;
   margin: 0.75rem 0;
-  text-shadow: 0 0 20px rgba(34, 211, 165, 0.4);
 }
 .timer-controls {
   display: flex;

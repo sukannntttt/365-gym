@@ -1,6 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const WorkoutPlan = require('../models/WorkoutPlan');
+const { requireActiveMembership } = require('../middleware/membership');
+
+// Paid membership required for all workout plan routes
+router.use(requireActiveMembership);
 
 // get all plans
 router.get('/', async (req, res) => {
