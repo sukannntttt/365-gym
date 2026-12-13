@@ -3,13 +3,14 @@
   publish = "client"
 
 [[redirects]]
-  # API proxy - proxy all /api/* requests to the Render backend
+  # API proxy - MUST come BEFORE the SPA fallback (Netlify evaluates rules in order)
   from = "/api/*"
   to = "https://gym-backend-aukv.onrender.com/api/:splat"
   status = 200
   headers = { X-Forwarded-Host = "gym-backend-aukv.onrender.com" }
 
-  # SPA fallback - must come AFTER the API proxy
+[[redirects]]
+  # SPA fallback - MUST come AFTER the API proxy
   from = "/*"
   to = "/index.html"
   status = 200
@@ -18,3 +19,4 @@
   for = "/*"
   [headers.values]
     Access-Control-Allow-Origin = "*"
+ 
