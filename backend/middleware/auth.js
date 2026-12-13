@@ -1,10 +1,11 @@
 const jwt = require('jsonwebtoken');
+const User = require('../models/User');
 
 if (!process.env.JWT_SECRET) {
   throw new Error('JWT_SECRET environment variable is not set');
 }
 
-function auth(req, res, next) {
+async function auth(req, res, next) {
   const header = req.header('Authorization') || '';
   const token = header.startsWith('Bearer ') ? header.slice(7) : null;
   if (!token) {
@@ -12,13 +13,23 @@ function auth(req, res, next) {
   }
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    req.user = decoded.user || decoded;
+    // Fetch full user document so req.user includes membership fields
+    // needed by roleAllowed and membership middleware
+    const user = await User.findById(decoded.user.id).select('-password');
+    if (!user) {
+      return res.status(401).json({ success: false, message: 'User not found' });
+    }
+    req.user = user;
     next();
   } catch (err) {
     if (err.name === 'TokenExpiredError') {
       return res.status(401).json({ success: false, message: 'Token expired' });
     }
-    return res.status(401).json({ success: false, message: 'Token is not valid' });
+    if (err.name === 'JsonWebTokenError') {
+      return res.status(401).json({ success: false, message: 'Token is not valid' });
+    }
+    // Pass database and other unexpected errors to Express error handler
+    next(err);
   }
 }
 

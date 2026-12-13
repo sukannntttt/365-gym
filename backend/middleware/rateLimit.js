@@ -144,11 +144,20 @@ const adminLimiter = fixedWindowLimiter({
   message: 'Too many admin requests, please try again later.',
 });
 
+// ---------- Scanner routes: per-staff, strict ----------
+const scannerLimiter = fixedWindowLimiter({
+  windowMs: parseInt(process.env.SCANNER_RATE_LIMIT_WINDOW_MS || '60000', 10),
+  max: parseInt(process.env.SCANNER_RATE_LIMIT_MAX || '20', 10),
+  keyGenerator: (req) => (req.user && req.user.id) || ipKeyGenerator(req),
+  message: 'Too many scan attempts. Please slow down.',
+});
+
 module.exports = {
   authLimiter,
   publicLimiter,
   userLimiter,
   adminLimiter,
+  scannerLimiter,
   noteAuthFailure,
   noteAuthSuccess,
 };
